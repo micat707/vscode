@@ -254,6 +254,12 @@ export function fromMarketplace(serviceUrl: string, { name: extensionName, versi
 
 export function fromVsix(vsixPath: string, { name: extensionName, version, sha256, metadata }: IExtensionDefinition): Stream {
 	fancyLog('Using local VSIX for extension:', ansiColors.yellow(`${extensionName}@${version}`), '...');
+	fancyLog('[vsix] source:', ansiColors.cyan(path.resolve(vsixPath)));
+	fancyLog('[vsix] source exists:', fs.existsSync(vsixPath));
+	const stack = new Error().stack?.split('\n').slice(2, 7).join('\n');
+	if (stack) {
+		fancyLog('[vsix] loaded from:\n' + stack);
+	}
 
 	const packageJsonFilter = filter('package.json', { restore: true });
 

@@ -68,9 +68,13 @@ async function main() {
 	await getElectron();
 	await ensureCompiled();
 
-	// Can't require this until after dependencies are installed
-	const { getBuiltInExtensions } = await import('./builtInExtensions.ts');
-	await getBuiltInExtensions();
+	// Can't require this until after dependencies are installed.
+	// Skip VSIX injection when a development extension path is used, otherwise
+	// the same extension is loaded twice (built-in VSIX + development source).
+	if (!process.env.VSCODE_SKIP_BUILTIN_EXTENSIONS) {
+		const { getBuiltInExtensions } = await import('./builtInExtensions.ts');
+		await getBuiltInExtensions();
+	}
 }
 
 if (import.meta.main) {

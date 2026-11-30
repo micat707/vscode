@@ -5,6 +5,15 @@ title VSCode Dev
 
 pushd %~dp0\..
 
+:: Development extensions are loaded from --extensionDevelopmentPath.
+:: Skip injecting the same extension from product.json builtInExtensions VSIX,
+:: otherwise VS Code loads two copies and re-registers the same commands.
+set "VSCODE_SKIP_BUILTIN_EXTENSIONS="
+for %%A in (%*) do (
+	echo %%~A | findstr /b /c:"--extensionDevelopmentPath" >nul
+	if not errorlevel 1 set "VSCODE_SKIP_BUILTIN_EXTENSIONS=1"
+)
+
 :: Get electron, compile, built-in extensions
 if "%VSCODE_SKIP_PRELAUNCH%"=="" (
 	node build/lib/preLaunch.ts || (

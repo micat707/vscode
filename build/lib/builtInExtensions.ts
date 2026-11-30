@@ -83,7 +83,12 @@ function getExtensionDownloadStream(extension: IExtensionDefinition) {
 	let input: Stream;
 
 	if (extension.vsix) {
-		input = ext.fromVsix(path.join(root, extension.vsix), extension);
+		const vsixPath = path.join(root, extension.vsix);
+		log('[vsix]', `${extension.name}: product.json -> ${ansiColors.cyan(path.join(import.meta.dirname, '../../product.json'))}`);
+		log('[vsix]', `${extension.name}: file -> ${ansiColors.cyan(vsixPath)}`);
+		log('[vsix]', `${extension.name}: target -> ${ansiColors.cyan(getExtensionPath(extension))}`);
+		log('[vsix]', `${extension.name}: control -> ${ansiColors.cyan(controlFilePath)}`);
+		input = ext.fromVsix(vsixPath, extension);
 	} else if (extension.platformSpecific) {
 		// A platform-specific extension publishes its VSIX assets on a GitHub release using a
 		// specific asset naming convention, so it is always downloaded from GitHub and never falls
